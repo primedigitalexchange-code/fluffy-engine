@@ -28,6 +28,7 @@ from banking_connector import (
     build_banking_connector_from_env,
     load_app_credentials_from_env,
 )
+from dashboard import register_dashboard
 
 
 security = HTTPBasic()
@@ -338,3 +339,4 @@ def _connector_from_application(application: FastAPI) -> Any:
 
 
 app = create_app()
+register_dashboard(app, _authenticated_user, _connector_from_application, ApiUnavailableError)
